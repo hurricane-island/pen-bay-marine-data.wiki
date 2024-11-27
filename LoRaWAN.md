@@ -21,6 +21,7 @@ We are developing on the [RAK3272-SIP board](https://store.rakwireless.com/produ
 Other transceivers we have available include the [Dragino LA66](https://www.dragino.com/products/lora/item/232-la66-usb-lorawan-adapter.html).
 
 | Board | v |
+|---|---|
 | LA66 | 1.0.3 |
 
 ## Cloud
