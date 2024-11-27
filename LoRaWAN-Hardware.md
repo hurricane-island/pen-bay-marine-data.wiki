@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 This page describes how we setup Raspberry Pi computers as a LoRaWAN gateways.
 
@@ -7,6 +7,8 @@ We have two methods of doing this. Either with an [interface board](https://stor
 The default Packet Forwarder program described in quick start materials should not be used. It is not meant for production use, and has security and performance issues. Instead we use the LoRaWAN Basic Station software. Basic Station does not rely on having a real-time clock like the packet forwarder, and is actively maintained by SemTech, Rak, and community members.
 
 We use Raspberry Pi 3 and 3B+ because we have many available already. The 3B+ and later have pins for Power over Ethernet, which makes integrating them into networks easier. To support the receiver and demultiplexer hardware, the RPi must have power supply rated for >2.5A.
+
+# Technical Notes
 
 ## RTOS on Raspberry Pi
 
