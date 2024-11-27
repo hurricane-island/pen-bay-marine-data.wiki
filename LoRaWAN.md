@@ -27,6 +27,7 @@ https://store.rakwireless.com/collections/field-tester
 ## Examples & Prior Art
 
 - [Paper on LoRaWAN soil sensor development](https://www.mdpi.com/1424-8220/22/23/9100)
+- [Arribada animal tracking program](https://arribada.org/about/)
 
 # Technical Notes
 
