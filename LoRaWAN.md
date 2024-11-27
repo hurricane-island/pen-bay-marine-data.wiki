@@ -18,6 +18,11 @@ We chose transceiver boards that [support LoRaWAN Relay](https://info.semtech.co
 
 We are developing on the [RAK3272-SIP board](https://store.rakwireless.com/products/wisduo-breakout-board-rak3272-sip), and using a [field tester](https://store.rakwireless.com/products/field-tester-for-lorawan-rak10701) to evaluate connectivity.
 
+Other transceivers we have available include the [Dragino LA66](https://www.dragino.com/products/lora/item/232-la66-usb-lorawan-adapter.html).
+
+| Board | v |
+| LA66 | 1.0.3 |
+
 ## Cloud
 
 - [The Things Network API](https://www.thethingsindustries.com/docs/api/)
