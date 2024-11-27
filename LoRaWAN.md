@@ -15,10 +15,8 @@ We run a containerized Basic Station version across all the devices using Balena
 ## Transceviers & Relays
 
 We chose transceiver boards that [support LoRaWAN Relay](https://info.semtech.com/lorawan-relay-white-paper). This is a relatively new standard, but as a LoRa Alliance member, [Rak is an early adopter](https://news.rakwireless.com/lora-alliance-introduces-relay-feature/).
- 
 
-https://store.rakwireless.com/products/evaluation-board-rak3172
-https://store.rakwireless.com/collections/field-tester
+We are developing on the [RAK3272-SIP board](https://store.rakwireless.com/products/wisduo-breakout-board-rak3272-sip), and using a [field tester](https://store.rakwireless.com/products/field-tester-for-lorawan-rak10701) to evaluate connectivity.
 
 ## Cloud
 
