@@ -1,5 +1,7 @@
 # Overview
 
+## Gateways
+
 This page describes how we setup Raspberry Pi computers as a LoRaWAN gateways.
 
 We have two methods of doing this. Either with an [interface board](https://store.rakwireless.com/products/rak5146-kit?m=3&h=wisgate-developer&variant=41577988161734) connected directly to the computer, or through the USB interface using a [Rak WisGate development base](https://store.rakwireless.com/products/wisgate-developer-base?srsltid=AfmBOopqWGWuBf5hJcLg38swpMo28YP1e4g9PlFtR7zfoX2Vrv7qgD0h&variant=39942858703046). Both versions use the same [RAK2287 mPCIe LoRa concentrator](https://www.rakwireless.com/en-us/products/lpwan-gateways-and-concentrators/rak2287-sx1302). We also have an equivalent board made by Seeed. These are all based on the [SX1302 chip from SemTech](https://www.semtech.com/products/wireless-rf/lora-core/sx1302).
@@ -8,11 +10,27 @@ The default Packet Forwarder program described in quick start materials should n
 
 We use Raspberry Pi 3 and 3B+ because we have many available already. The 3B+ and later have pins for Power over Ethernet, which makes integrating them into networks easier. To support the receiver and demultiplexer hardware, the RPi must have power supply rated for >2.5A.
 
+## Transceviers & Relays
+
+We chose transceiver boards that [support LoRaWAN Relay](https://info.semtech.com/lorawan-relay-white-paper). This is a relatively new standard, but as a LoRa Alliance member, [Rak is an early adopter](https://news.rakwireless.com/lora-alliance-introduces-relay-feature/).
+ 
+
+https://store.rakwireless.com/products/evaluation-board-rak3172
+https://store.rakwireless.com/collections/field-tester
+
+## Cloud
+
+- [The Things Network API](https://www.thethingsindustries.com/docs/api/)
+
+## Examples & Prior Art
+
+- [Paper on LoRaWAN soil sensor development](https://www.mdpi.com/1424-8220/22/23/9100)
+
 # Technical Notes
 
 ## RTOS on Raspberry Pi
 
-Basic Station does not require a real-time clock, but other pieces of software do, especially controllers for LoRa transceivers. There is some information out there about forcing RPi into acting like an RTOS. One method is dedicating a core to a system service like [this display controller](https://floating.io/2023/04/raspberry-pi-in-real-time/). There is some heated discussion on the topic of [whether you should bother from RPi community](https://forums.raspberrypi.com/viewtopic.php?t=333329) and from [The Things Network](https://www.thethingsnetwork.org/forum/t/industrial-iot-raspberry-pi-as-lorawan-node/55506/44).
+Basic Station does not require a real-time clock, but other pieces of software do, especially controllers for LoRa transceivers. There is some information out there about [forcing RPi into acting like an RTOS](https://www.socallinuxexpo.org/sites/default/files/presentations/Steven_Doran_SCALE_13x.pdf). One method is dedicating a core to a system service like [this display controller](https://floating.io/2023/04/raspberry-pi-in-real-time/). There is some heated discussion on the topic of [whether you should bother from RPi community](https://forums.raspberrypi.com/viewtopic.php?t=333329) and from [The Things Network](https://www.thethingsnetwork.org/forum/t/industrial-iot-raspberry-pi-as-lorawan-node/55506/44).
 
 ## Packet Forwarder (Caution)
 
