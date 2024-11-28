@@ -49,11 +49,17 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 
 [Rak also has SX1262 based boards](https://store.rakwireless.com/products/wisduo-lpwan-module-rak11300).
 
+### Devices 
 | Board | v | Qty |
 |---|---|---|
 | LA66 | 1.0.3 | 2 |
 | SX1262 USB | ? | 2 |
 | SX1262 GPIO | ? | 2 | 
+
+### RTOS on Raspberry Pi
+
+Basic Station does not require a real-time clock, but other pieces of software do, especially controllers for LoRa transceivers. There is some information out there about [forcing RPi into acting like an RTOS](https://www.socallinuxexpo.org/sites/default/files/presentations/Steven_Doran_SCALE_13x.pdf). One method is dedicating a core to a system service like [this display controller](https://floating.io/2023/04/raspberry-pi-in-real-time/). There is some heated discussion on the topic of [whether you should bother from RPi community](https://forums.raspberrypi.com/viewtopic.php?t=333329) and from [The Things Network](https://www.thethingsnetwork.org/forum/t/industrial-iot-raspberry-pi-as-lorawan-node/55506/44).
+
  
 ## Cloud
 
@@ -67,27 +73,3 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 
 # Technical Notes
 
-## RTOS on Raspberry Pi
-
-Basic Station does not require a real-time clock, but other pieces of software do, especially controllers for LoRa transceivers. There is some information out there about [forcing RPi into acting like an RTOS](https://www.socallinuxexpo.org/sites/default/files/presentations/Steven_Doran_SCALE_13x.pdf). One method is dedicating a core to a system service like [this display controller](https://floating.io/2023/04/raspberry-pi-in-real-time/). There is some heated discussion on the topic of [whether you should bother from RPi community](https://forums.raspberrypi.com/viewtopic.php?t=333329) and from [The Things Network](https://www.thethingsnetwork.org/forum/t/industrial-iot-raspberry-pi-as-lorawan-node/55506/44).
-
-## Packet Forwarder (Caution)
-
-Don't use this, leaving here for quick and dirty solution known to work...
-
-Flash an SD card with a RaspiOS Headless Bookworm 64-bit version. Make sure to change the default credentials, and connect to a wired or wireless network. Install this in an RPi3B+ or later. You will need to enable the SPI and I2C interfaces from the configuration menu.
-
-When selecting the concentrator model, use option #7 for the SPI Pi board, and #9 for the USB dev base. I hade problems trying to install over SSH through Putty, and had to connect a monitor and keyboard to the RPi and configure manually.
-
-```bash
-sudo gateway-config
-```
-
-Setup Channel Plan, selecting "Server is TTN", and use the US band that includes 915 MHz.
-
-Then "Edit packet-forwarder config", and change the gateway_conf.server_address to match The Things Network URL you are sending to. Make sure to save settings, and then restart the packet forwarder.
-
-```bash
-sudo gateway-version
-```
-This will get you the gateway EUI to add to the TTN web interface.
