@@ -39,7 +39,7 @@ Because the gateway software runs in a container, it is designed to accept most 
 | `TTS_TENANT` | `neracoos` | n/a |
 
  
-## Transceviers & Relays
+## Transceivers & Relays
 
 We chose transceiver boards that [support LoRaWAN Relay](https://info.semtech.com/lorawan-relay-white-paper). This is a relatively new standard, but as a LoRa Alliance member, [Rak is an early adopter](https://news.rakwireless.com/lora-alliance-introduces-relay-feature/).
 
@@ -50,11 +50,24 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 [Rak also has SX1262 based boards](https://store.rakwireless.com/products/wisduo-lpwan-module-rak11300).
 
 ### Devices 
-| Board | v | Qty |
+| Board | LoRaWAN Version | Qty |
 |---|---|---|
 | LA66 | 1.0.3 | 2 |
 | SX1262 USB | ? | 2 |
-| SX1262 GPIO | ? | 2 | 
+| SX1262 GPIO | ? | 2 |
+| 3272-SiP UART | 1.0.4 | 4 |
+
+### Firmware
+
+The Rak breakout boards can be programmed with [Rak Unified Interface RUI3](https://www.rakwireless.com/en-us/products/rui3). This is Arduino-like, and there is support for development through Arduino IDE or VSCode plugins. The devices can be managed with Rak's [WisToolBox application](https://www.rakwireless.com/en-us/products/wistoolbox). This is a cross platform app available on desktop and mobile, but the 3272 boards can only be flashed from desktop. That requires a USB to UART converter, so now I understand why integrated bluetooth is so popular.
+
+The boards can also be controlled through a serial interface by sending [RUI3 compatible AT commands](https://docs.rakwireless.com/product-categories/software-apis-and-libraries/rui3/at-command-manual) on the UART2 interface. This is the preferred approach for the variety of systems we might wan to incorporate. 
+
+This is a descendent of the [Hayes AT command modem](https://en.wikipedia.org/wiki/Hayes_AT_command_set) developed in the 1980s.
+
+The pinout of the breakout board we are using is linked below:
+
+![](https://images.docs.rakwireless.com/wisduo/rak3272-sip-breakout-board/datasheet/rak3272-sip-pinout.png)
 
 ### RTOS on Raspberry Pi
 
@@ -70,6 +83,7 @@ Basic Station does not require a real-time clock, but other pieces of software d
 - [Paper on LoRaWAN soil sensor development](https://www.mdpi.com/1424-8220/22/23/9100)
 - [Arribada animal tracking program](https://arribada.org/about/)
 - [Signal triangulation paper](https://ieeexplore.ieee.org/abstract/document/9452311)
+- [C# Rak node on RPi](https://github.com/KiwiBryn/RAK3172LoRaWAN-NetCore/blob/master/README.md)
 
 # Technical Notes
 
