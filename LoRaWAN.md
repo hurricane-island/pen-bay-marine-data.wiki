@@ -16,10 +16,28 @@ We run a containerized Basic Station version across all the devices using Balena
 
 Because the gateway software runs in a container, it is designed to accept most configuration as environment variables. These can either be baked into the Docker container, or managed across fleets and devices in Balena Cloud. Currently we are opting to do the later.
 
-| Device | Semtech Board | Qty |
+### Devices
+
+| Device | Semtech Board | GPS| Qty |
+|---|---|---|---|
+| Rak2287 SPI | SX1302 | Y | 2 |
+| Rak2287 USB | SX1302 | N | 1 |
+| Seed WM1302 SPI | SX1302 | Y | 1 |
+
+### Environment
+
+| Variable | Fleet | Override |
 |---|---|---|
-| Rak2287 SPI | SX1302 | 2 |
-| Rak2287 USB | SX1302 | 1 |
+| `DEVICE` | `AUTO` | n/a |
+| `GATEWAY_EUI_SOURCE` | `wlan0` | n/a |
+| `HAS_GPS` | `0` | `1` |
+| `INTERFACE` | `USB` | `SPI` |
+| `MODEL` | `SX1302` | n/a |
+| `TC_KEY` | n/a | device specific |
+| `TLS_SNI` | `true` | n/a |
+| `TTS_REGION` | `nam1` | n/a |
+| `TTS_TENANT` | `neracoos` | n/a |
+
  
 ## Transceviers & Relays
 
@@ -45,6 +63,7 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 
 - [Paper on LoRaWAN soil sensor development](https://www.mdpi.com/1424-8220/22/23/9100)
 - [Arribada animal tracking program](https://arribada.org/about/)
+- [Signal triangulation paper](https://ieeexplore.ieee.org/abstract/document/9452311)
 
 # Technical Notes
 
