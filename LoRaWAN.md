@@ -65,9 +65,16 @@ The boards can also be controlled through a serial interface by sending [RUI3 co
 
 This is a descendent of the [Hayes AT command modem](https://en.wikipedia.org/wiki/Hayes_AT_command_set) developed in the 1980s.
 
+### 3272 Breakout Board
+
+The product details for the [3272 transceiver are a good place to start](https://docs.rakwireless.com/product-categories/wisduo/rak3272-sip-breakout-board/overview). The quick start guide provides an example of [connecting this exact device to TTN](https://docs.rakwireless.com/product-categories/wisduo/rak3272-sip-breakout-board/quickstart#rak3272-sip-breakout-board-as-a-loralorawan-modem-via-at-command) using the AT command.
+
+These can broadcast to gateways, or can operate in P2P mode and talk to each other. Using the WisToolBox software, you can control the device, and update TTN connection info. Going through the OTAA process sets up the board as a standalone end device. There is a console interface to try AT commands without having to run a secondary controller.
+
 The pinout of the breakout board we are using is linked below:
 
-![](https://images.docs.rakwireless.com/wisduo/rak3272-sip-breakout-board/datasheet/rak3272-sip-pinout.png)
+![](https://images.docs.rakwireless.com/wisduo/rak3272-sip-breakout-board/quickstart/rak3272-sip-pins.png)
+
 
 ### RTOS on Raspberry Pi
 
