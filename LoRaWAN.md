@@ -50,12 +50,12 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 [Rak also has SX1262 based boards](https://store.rakwireless.com/products/wisduo-lpwan-module-rak11300).
 
 ### Devices 
-| Board | LoRaWAN Version | Qty |
-|---|---|---|
-| LA66 | 1.0.3 | 2 |
-| SX1262 USB | ? | 2 |
-| SX1262 GPIO | ? | 2 |
-| 3272-SiP UART | 1.0.4 | 4 |
+| Device | Board | LoRaWAN Version | Qty |
+|---|---|---|---|
+| Dragino | LA66 | 1.0.3 | 2 |
+| Waveshare DIN | SX1262 USB | ? | 2 |
+| Waveshare Pi | SX1262 GPIO | ? | 2 |
+| Rak 3272-SiP | SX126x UART2 | 1.0.4 | 4 |
 
 ### Firmware
 
@@ -71,7 +71,9 @@ The product details for the [3272 transceiver are a good place to start](https:/
 
 These can broadcast to gateways, or can operate in P2P mode and talk to each other. Using the WisToolBox software, you can control the device, and update TTN connection info. Going through the OTAA process sets up the board as a standalone end device. There is a console interface to try AT commands without having to run a secondary controller.
 
-The pinout of the breakout board we are using is linked below:
+While in Tx mode the board nominally uses 22mA, and only about 5mA in Rx mode. It operates on 3.3V supply.
+
+The pinout of the breakout board we are using is embedded below:
 
 ![](https://images.docs.rakwireless.com/wisduo/rak3272-sip-breakout-board/quickstart/rak3272-sip-pins.png)
 
