@@ -55,7 +55,7 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 | Dragino | LA66 | 1.0.3 | 2 |
 | Waveshare DIN | SX1262 USB | ? | 2 |
 | Waveshare Pi | SX1262 GPIO | ? | 2 |
-| Rak 3272-SiP | SX126x UART2 | 1.0.4 | 4 |
+| Rak 3272-SiP | STM32WLE5JC UART2 | 1.0.4 | 4 |
 
 ### Firmware
 
@@ -71,7 +71,7 @@ The product details for the [3272 transceiver are a good place to start](https:/
 
 These can broadcast to gateways, or can operate in P2P mode and talk to each other. Using the WisToolBox software, you can control the device, and update TTN connection info. Going through the OTAA process sets up the board as a standalone end device. There is a console interface to try AT commands without having to run a secondary controller.
 
-While in Tx mode the board nominally uses 22mA, and only about 5mA in Rx mode. It operates on 3.3V supply.
+While in Tx mode the [embedded radio nominally uses 22mA, and only about 5mA in Rx mode](https://www.st.com/en/microcontrollers-microprocessors/stm32wle5jc.html). It operates on 3.3V supply.
 
 The pinout of the breakout board we are using is embedded below:
 
