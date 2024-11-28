@@ -2,7 +2,7 @@
 
 ## Gateways
 
-This page describes how we setup Raspberry Pi computers as a LoRaWAN gateways.
+This page describes how we setup Raspberry Pi computers as a [LoRaWAN gateways](https://news.rakwireless.com/things-to-consider-when-picking-a-lorawan-gateway/).
 
 We have two methods of doing this. Either with an [interface board](https://store.rakwireless.com/products/rak2287-pi-hat) connected directly to the computer, or through the USB interface using a [Rak WisGate development base](https://store.rakwireless.com/products/wisgate-developer-base?srsltid=AfmBOopqWGWuBf5hJcLg38swpMo28YP1e4g9PlFtR7zfoX2Vrv7qgD0h&variant=39942858703046). Both versions use the same [RAK2287 mPCIe LoRa concentrator](https://www.rakwireless.com/en-us/products/lpwan-gateways-and-concentrators/rak2287-sx1302). We also have an equivalent board made by Seeed. These are all based on the [SX1302/3 chip from SemTech](https://www.semtech.com/products/wireless-rf/lora-core/sx1302). 1302 and 1303 are form and pin compatible.
 
