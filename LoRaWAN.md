@@ -1,12 +1,10 @@
-# Overview
+# Hardware Overview
 
 ## Gateways
 
 This page describes how we setup Raspberry Pi computers as a [LoRaWAN gateways](https://news.rakwireless.com/things-to-consider-when-picking-a-lorawan-gateway/).
 
 We have two methods of doing this. Either with an [interface board](https://store.rakwireless.com/products/rak2287-pi-hat) connected directly to the computer, or through the USB interface using a [Rak WisGate development base](https://store.rakwireless.com/products/wisgate-developer-base?srsltid=AfmBOopqWGWuBf5hJcLg38swpMo28YP1e4g9PlFtR7zfoX2Vrv7qgD0h&variant=39942858703046). Both versions use the same [RAK2287 mPCIe LoRa concentrator](https://www.rakwireless.com/en-us/products/lpwan-gateways-and-concentrators/rak2287-sx1302). We also have an equivalent board made by Seeed. These are all based on the [SX1302/3 chip from SemTech](https://www.semtech.com/products/wireless-rf/lora-core/sx1302). 1302 and 1303 are form and pin compatible. The SX1302 over SPI configuration is known as `Corecell`.
-
-With 3 or more gateways deployed, [The Things Stack can triangulate geolocation to within about 50m](https://www.thethingsindustries.com/docs/integrations/lora-cloud/geolocation-services/).
 
 The default Packet Forwarder program described in quick start materials should not be used. It is not meant for production use, and has security and performance issues. Instead we use the LoRaWAN Basic Station software. Basic Station does not rely on having a real-time clock like the packet forwarder, and is actively maintained by SemTech, Rak, and community members.
 
@@ -57,13 +55,15 @@ Other transceivers we have available include the [Dragino LA66](https://www.drag
 | Waveshare Pi | SX1262 GPIO | ? | 2 |
 | Rak 3272-SiP | STM32WLE5JC UART2 | 1.0.4 | 4 |
 
-### Firmware
+### Programming
 
 The Rak breakout boards can be programmed with [Rak Unified Interface RUI3](https://www.rakwireless.com/en-us/products/rui3). This is Arduino-like, and there is support for development through Arduino IDE or VSCode plugins. The devices can be managed with Rak's [WisToolBox application](https://www.rakwireless.com/en-us/products/wistoolbox). This is a cross platform app available on desktop and mobile, but the 3272 boards can only be flashed from desktop. That requires a USB to UART converter, so now I understand why integrated bluetooth is so popular.
 
 The boards can also be controlled through a serial interface by sending [RUI3 compatible AT commands](https://docs.rakwireless.com/product-categories/software-apis-and-libraries/rui3/at-command-manual) on the UART2 interface. This is the preferred approach for the variety of systems we might wan to incorporate. 
 
 This is a descendent of the [Hayes AT command modem](https://en.wikipedia.org/wiki/Hayes_AT_command_set) developed in the 1980s.
+
+We plan to use the boards and AT commands to send into the network from non-radio-enabled devices. This can be scripted from Python or C program running on a connected computer.
 
 ### 3272 Breakout Board
 
@@ -83,9 +83,31 @@ The pinout of the breakout board we are using is embedded below:
 Basic Station does not require a real-time clock, but other pieces of software do, especially controllers for LoRa transceivers. There is some information out there about [forcing RPi into acting like an RTOS](https://www.socallinuxexpo.org/sites/default/files/presentations/Steven_Doran_SCALE_13x.pdf). One method is dedicating a core to a system service like [this display controller](https://floating.io/2023/04/raspberry-pi-in-real-time/). There is some heated discussion on the topic of [whether you should bother from RPi community](https://forums.raspberrypi.com/viewtopic.php?t=333329) and from [The Things Network](https://www.thethingsnetwork.org/forum/t/industrial-iot-raspberry-pi-as-lorawan-node/55506/44).
 
  
+# Software Integration
+
+## Weather Stations
+
+We are using Davis weather stations connected to Raspberry Pi and other linux computers running WeeWx to collect weather data. This open source software provides many hardware interfaces already, and is extensible. 
+
+In cases where we have internet connectivity we use an MQTT plugin to send to InfluxDB directly. The preferred approach is to send all data through LoRaWAN to TTN so there is only one pipeline to maintain.
+
+We are developing an open source extension for WeeWx that will operate like the MQTT plugin, sending out Loop/Archive messages on LoRaWAN instead of MQTT. This should use the Serial AT methods for portability.
+
 ## Cloud
 
-- [The Things Network API](https://www.thethingsindustries.com/docs/api/)
+Our gateways are registered under the NERACOOS tenant on a commercial instance of The Things Network. [The Things Network API is described here](https://www.thethingsindustries.com/docs/api/).
+
+### Geolocation
+
+With 3 or more gateways deployed, [The Things Stack can triangulate geolocation to within about 50m](https://www.thethingsindustries.com/docs/integrations/lora-cloud/geolocation-services/). This is available as a LoRa Cloud integration.
+
+### Storage
+
+Messages can be stored for 30 days or longer on the cloud platform using a [storage integration](https://www.thethingsindustries.com/docs/integrations/storage/). TTN can also send message data to external services, either individual webhooks with HTTP, or MQTT to broadcast.
+
+TTN has a built in MQTT broker, and InfluxDB does as well. The preferred method of data collection is to subscribe an Influx instance to the TTN broker and collect data in the cloud. The message broker in this case is the "source of truth", allowing a Unified Name Space approach used sometimes in industrial applications.
+
+# References
 
 ## Examples & Prior Art
 
@@ -93,6 +115,4 @@ Basic Station does not require a real-time clock, but other pieces of software d
 - [Arribada animal tracking program](https://arribada.org/about/)
 - [Signal triangulation paper](https://ieeexplore.ieee.org/abstract/document/9452311)
 - [C# Rak node on RPi](https://github.com/KiwiBryn/RAK3172LoRaWAN-NetCore/blob/master/README.md)
-
-# Technical Notes
 
