@@ -97,12 +97,13 @@ We are developing an open source extension for WeeWx that will operate like the 
 
 ```mermaid
 graph LR
-    1[Davis] --> 2[WeeWx]
-    2 --> 3[LoRaWAN Basic Station]
-    3 --> 4[LoRaWAN Gateway]
-    4 --> 5[Things Things Network]
-    5 --> 6[???]
-    6 --> 7[InfluxDB]
+    Sensors -- 915Mhz --> Console
+    Console -- USB --> WeeWx
+    WeeWx -- UART2 --> Transceiver
+    Transceiver -- 915 Mhz --> Gateway
+    Gateway -- Ethernet or WiFi --> TTN[The Things Network]
+    TTN -- HTTP or MQTT --> Telegraf
+    Telegraf --> InfluxDB
 ```
 
 ## Cloud
@@ -147,4 +148,7 @@ However, the TTN webhook integration can only send JSON, and doesn't have the ab
 - [Arribada animal tracking program](https://arribada.org/about/)
 - [Signal triangulation paper](https://ieeexplore.ieee.org/abstract/document/9452311)
 - [C# Rak node on RPi](https://github.com/KiwiBryn/RAK3172LoRaWAN-NetCore/blob/master/README.md)
-
+- [Hacking a Davis station](https://www.muddydogs.life/2018/04/03/hacking-a-davis-wireless-vantage-pro2-weather-station-part-1-the-theory/)
+- [Walker Reynolds IIOT online courses](https://www.iiot.university/)
+- [More Davis Console breakdowns](http://madscientistlabs.blogspot.com/2010/12/davis-weather-station-hacking.html)
+- [ProData Weather wireless reception monitoring guide for Davis hardware](https://www.manula.com/manuals/pws/davis-kb/1/en/topic/wireless-reception-monitoring)
