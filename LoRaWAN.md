@@ -89,7 +89,7 @@ Basic Station does not require a real-time clock, but other pieces of software d
 
 We are using Davis weather stations connected to Raspberry Pi and other linux computers running WeeWx to collect weather data. This open source software provides many hardware interfaces already, and is extensible. 
 
-In cases where we have internet connectivity we use an MQTT plugin to send to InfluxDB directly. The preferred approach is to send all data through LoRaWAN to TTN so there is only one pipeline to maintain.
+In cases where we have internet connectivity we use an [Influx plugin](https://github.com/matthewwall/weewx-influx) or MQTT plugin to send to InfluxDB. The preferred approach is to send all data through LoRaWAN to TTN so there is only one pipeline to maintain.
 
 We are developing an open source extension for WeeWx that will operate like the MQTT plugin, sending out Loop/Archive messages on LoRaWAN instead of MQTT. This should use the Serial AT methods for portability.
 
@@ -105,7 +105,9 @@ With 3 or more gateways deployed, [The Things Stack can triangulate geolocation 
 
 Messages can be stored for 30 days or longer on the cloud platform using a [storage integration](https://www.thethingsindustries.com/docs/integrations/storage/). TTN can also send message data to external services, either individual webhooks with HTTP, or MQTT to broadcast.
 
-TTN has a built in MQTT broker, and InfluxDB does as well. The preferred method of data collection is to subscribe an Influx instance to the TTN broker and collect data in the cloud. The message broker in this case is the "source of truth", allowing a Unified Name Space approach used sometimes in industrial applications.
+TTN has a built in MQTT broker (3.1.1, QoS=0), but InfluxDB no longer supports it directly. The preferred method of data collection is to subscribe an Influx instance to the TTN broker and collect data in the cloud. The message broker in this case is the "source of truth", allowing a Unified Name Space approach used sometimes in industrial applications. 
+
+The new recommended way to do this is described an [integration guide on getting TTN connected to Influx here](https://www.thethingsindustries.com/docs/integrations/cloud-integrations/influxdb-cloud/). This requires [Influx's Telegraf agent](https://github.com/influxdata/telegraf). Since this MUST be hosted somewhere, the most direct approach is to write HTTP directly to the Influx API with a TTN Webhook integration.
 
 # References
 
