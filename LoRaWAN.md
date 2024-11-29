@@ -101,7 +101,7 @@ Our gateways are registered under the NERACOOS tenant on a commercial instance o
 
 With 3 or more gateways deployed, [The Things Stack can triangulate geolocation to within about 50m](https://www.thethingsindustries.com/docs/integrations/lora-cloud/geolocation-services/). This is available as a LoRa Cloud integration.
 
-### Storage
+### Message Sinks
 
 Messages can be stored for 30 days or longer on the cloud platform using a [storage integration](https://www.thethingsindustries.com/docs/integrations/storage/). TTN can also send message data to external services, either individual webhooks with HTTP, or MQTT to broadcast.
 
