@@ -109,6 +109,14 @@ TTN has a built in MQTT broker (3.1.1, QoS=0), but InfluxDB no longer supports i
 
 The new recommended way to do this is described an [integration guide on getting TTN connected to Influx here](https://www.thethingsindustries.com/docs/integrations/cloud-integrations/influxdb-cloud/). This requires [Influx's Telegraf agent](https://github.com/influxdata/telegraf). Since this MUST be hosted somewhere, the most direct approach is to write HTTP directly to the Influx API with a TTN Webhook integration.
 
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
+
 # References
 
 ## Examples & Prior Art
