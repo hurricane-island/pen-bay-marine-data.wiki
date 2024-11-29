@@ -1,6 +1,6 @@
 # Hardware Overview
 
-This document collects information about deploying LoRaWAN-to-Cloud data pipelines using Raspberry Pi, Rak Wireless Transceivers, The Things Network, and InfluxDB. The Wiki is editable by project members, an version controlled with git.
+This document collects information about deploying LoRaWAN-to-Cloud data pipelines using Raspberry Pi, Rak Wireless Transceivers, The Things Network, and InfluxDB. The Wiki is editable by project members, and version controlled with git.
 
 ## Gateways
 
