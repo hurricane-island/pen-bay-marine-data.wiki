@@ -1,10 +1,12 @@
 # Hardware Overview
 
+This document collects information about deploying LoRaWAN-to-Cloud data pipelines using Raspberry Pi, Rak Wireless Transceivers, The Things Network, and InfluxDB. The Wiki is editable by project members, an version controlled with git.
+
 ## Gateways
 
-This page describes how we setup Raspberry Pi computers as a [LoRaWAN gateways](https://news.rakwireless.com/things-to-consider-when-picking-a-lorawan-gateway/).
+We have two methods to setup Raspberry Pi computers as a [LoRaWAN gateways](https://news.rakwireless.com/things-to-consider-when-picking-a-lorawan-gateway/).
 
-We have two methods of doing this. Either with an [interface board](https://store.rakwireless.com/products/rak2287-pi-hat) connected directly to the computer, or through the USB interface using a [Rak WisGate development base](https://store.rakwireless.com/products/wisgate-developer-base?srsltid=AfmBOopqWGWuBf5hJcLg38swpMo28YP1e4g9PlFtR7zfoX2Vrv7qgD0h&variant=39942858703046). Both versions use the same [RAK2287 mPCIe LoRa concentrator](https://www.rakwireless.com/en-us/products/lpwan-gateways-and-concentrators/rak2287-sx1302). We also have an equivalent board made by Seeed. These are all based on the [SX1302/3 chip from SemTech](https://www.semtech.com/products/wireless-rf/lora-core/sx1302). 1302 and 1303 are form and pin compatible. The SX1302 over SPI configuration is known as `Corecell`.
+Either with an [interface board](https://store.rakwireless.com/products/rak2287-pi-hat) connected directly to the computer, or through the USB interface using a [Rak WisGate development base](https://store.rakwireless.com/products/wisgate-developer-base?srsltid=AfmBOopqWGWuBf5hJcLg38swpMo28YP1e4g9PlFtR7zfoX2Vrv7qgD0h&variant=39942858703046). Both versions use the same [RAK2287 mPCIe LoRa concentrator](https://www.rakwireless.com/en-us/products/lpwan-gateways-and-concentrators/rak2287-sx1302). We also have an equivalent board made by Seeed. These are all based on the [SX1302/3 chip from SemTech](https://www.semtech.com/products/wireless-rf/lora-core/sx1302). 1302 and 1303 are form and pin compatible. The SX1302 over SPI configuration is known as `Corecell`.
 
 The default Packet Forwarder program described in quick start materials should not be used. It is not meant for production use, and has security and performance issues. Instead we use the LoRaWAN Basic Station software. Basic Station does not rely on having a real-time clock like the packet forwarder, and is actively maintained by SemTech, Rak, and community members.
 
