@@ -111,13 +111,23 @@ TTN has a built in MQTT broker (3.1.1, QoS=0), but InfluxDB no longer supports i
 
 The new recommended way to do this is described an [integration guide on getting TTN connected to Influx here](https://www.thethingsindustries.com/docs/integrations/cloud-integrations/influxdb-cloud/). This requires [Influx's Telegraf agent](https://github.com/influxdata/telegraf). Since this MUST be hosted somewhere, the most direct approach is to write HTTP directly to the Influx API with a TTN Webhook integration.
 
-```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+### HTTP Integration
+
+The Influx v2 HTTP API will only accept messages [formatted according to the Line Protocol](https://docs.influxdata.com/influxdb/cloud-serverless/reference/syntax/line-protocol/).
+
+Each line is a data point, and each data point corresponds to a single measurement. The line consists of the measurement, then optional tags, then required fields, then an optional timestamp.
+
+Multiple points can be sent, for example:
+```bash
+curl \
+  --request POST \
+  --header "Authorization: Token $INFLUX_SERVICE_USER" \
+  --header "Content-Encoding: identity" \
+  --data-binary $'temperature value=0\nhumidity value=40' \
+  "https://$INFLUX_HOST/api/v2/write?org=Research&bucket=weather&precision=ms"
 ```
+
+However, the TTN webhook integration can only send JSON, and doesn't have the ability to transform the event data. Which leaves us with still needing to have some service in the middle connecting TTN and Influx, if using both as managed services.
 
 # References
 
