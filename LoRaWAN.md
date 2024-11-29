@@ -47,7 +47,7 @@ We are developing on the [RAK3272-SIP board](https://store.rakwireless.com/produ
 
 Other transceivers we have available include the [Dragino LA66](https://www.dragino.com/products/lora/item/232-la66-usb-lorawan-adapter.html) and SX1262 based boards from Waveshare. 
 
-[Rak also has SX1262 based boards](https://store.rakwireless.com/products/wisduo-lpwan-module-rak11300).
+[Rak also has SX1262 based boards](https://store.rakwireless.com/products/wisduo-lpwan-module-rak11300), but we got a 126x-like embedded radio instead.
 
 ### Devices 
 | Device | Board | LoRaWAN Version | Qty |
