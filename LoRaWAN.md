@@ -95,6 +95,16 @@ In cases where we have internet connectivity we use an [Influx plugin](https://g
 
 We are developing an open source extension for WeeWx that will operate like the MQTT plugin, sending out Loop/Archive messages on LoRaWAN instead of MQTT. This should use the Serial AT methods for portability.
 
+```mermaid
+graph LR
+    1[Davis] --> 2[WeeWx]
+    2 --> 3[LoRaWAN Basic Station]
+    3 --> 4[LoRaWAN Gateway]
+    4 --> 5[Things Things Network]
+    5 --> 6[???]
+    6 --> 7[InfluxDB]
+```
+
 ## Cloud
 
 Our gateways are registered under the NERACOOS tenant on a commercial instance of The Things Network. [The Things Network API is described here](https://www.thethingsindustries.com/docs/api/).
