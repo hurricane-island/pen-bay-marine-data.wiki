@@ -142,7 +142,7 @@ However, the TTN webhook integration can only send JSON, and doesn't have the ab
 
 # References
 
-## Examples & Prior Art
+## Examples, Help, & Prior Art
 
 - [Paper on LoRaWAN soil sensor development](https://www.mdpi.com/1424-8220/22/23/9100)
 - [Arribada animal tracking program](https://arribada.org/about/)
@@ -152,3 +152,10 @@ However, the TTN webhook integration can only send JSON, and doesn't have the ab
 - [Walker Reynolds IIOT online courses](https://www.iiot.university/)
 - [More Davis Console breakdowns](http://madscientistlabs.blogspot.com/2010/12/davis-weather-station-hacking.html)
 - [ProData Weather wireless reception monitoring guide for Davis hardware](https://www.manula.com/manuals/pws/davis-kb/1/en/topic/wireless-reception-monitoring)
+- [Influx Slack](https://influxcommunity.slack.com)
+- [list of MQTT software libraries](https://github.com/mqtt/mqtt.org/wiki/libraries)
+- [MQTT collection with Influx](https://www.influxdata.com/blog/faster-mqtt-data-collection-influxdb/)
+- [OpenTelemetry with Influx](https://www.influxdata.com/resources/gain-better-observability-with-opentelemetry-and-influxdb/)
+- [Embedded Linux with Influx](https://www.influxdata.com/blog/real-time-embedded-linux-observability-pantavisor-influxdb/)
+- [Influx University](https://university.influxdata.com/)
+- [Influx Digital Twins](https://www.influxdata.com/training/enhancing-iiot-efficiency-with-digital-twins-scalable-data-pipelines/)
